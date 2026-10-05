@@ -84,6 +84,16 @@ with a global plugin installation, `/setup-pstack` creates only `.opencode/pstac
 
 an upstream pstack copy in a discovered skills directory can shadow this plugin's matching IDs in OpenCode 2.0.18. disable that old discovery source when migrating, and check that a loaded skill's base directory points inside this plugin package. an active plugin entry alone does not prove which skill body was selected.
 
+### Updating to the latest revision
+
+OpenCode pins a Git plugin to the commit it first resolved, so an installed plugin keeps serving that revision. It does not move on its own, and `opencode plugin check` does not report Git plugins. To override the pin and pull the latest revision from `main`, run:
+
+```sh
+opencode plugin update github:syntext/pstack-lite
+```
+
+This fetches the current revision and hot-reloads the running server; no restart is needed. Nothing runs automatically — run this command yourself whenever you want the installed plugin to match the repository head.
+
 ### Package distribution
 
 `npm pack` produces a distributable package containing the entry point, skills, agents, and supporting files. No build step is required. This repository has not been published to npm; use the GitHub installation above.
