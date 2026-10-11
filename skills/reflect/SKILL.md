@@ -9,6 +9,8 @@ metadata:
 
 Mine the current conversation for durable learnings, then route them into skill edits.
 
+For proposal-only improvements to the target project's checks, navigation, tooling, review guidance, or information access, use [retro](../retro/SKILL.md). Reflect owns skill edits; retro owns environment proposals.
+
 ## When to invoke
 
 Invoke when the user says "reflect" or "/reflect". Skip when the conversation is trivial, off-topic, or already covered by an existing skill the parent followed correctly. One-offs are not learnings.

@@ -2,7 +2,7 @@
 
 a native OpenCode V2 plugin adapting [pstack](https://github.com/cursor/plugins/tree/main/pstack), created by [Lauren Tan (poteto)](https://x.com/poteto) in the [cursor/plugins repository](https://github.com/cursor/plugins). this repository preserves pstack's relevant git history and [MIT license](./LICENSE).
 
-it also includes selected skills from [Matt Pocock's skills](https://github.com/mattpocock/skills), currently [`codebase-design`](./skills/codebase-design/SKILL.md), under his [MIT license](./skills/codebase-design/LICENSE).
+it also includes selected skills from [Matt Pocock's skills](https://github.com/mattpocock/skills), currently [`codebase-design`](./skills/codebase-design/SKILL.md) and [`retro`](./skills/retro/SKILL.md), each with an adjacent MIT license.
 
 the scope is implementation, investigation, verification, review, local execution coordination, and model selection. the default result is verified local work and a concise report; creating a PR is an optional finish when you request it. supply requirements and file references at runtime; no spec tool or artifact format is required. deep planning, PR-monitoring programs, and bundled unattended scheduling are excluded. retained skills keep upstream wording and behavior except for these exclusions, OpenCode compatibility, and model selection.
 
@@ -53,6 +53,7 @@ the original files remain available in the preserved upstream history and baseli
 - a [configuration design note](./plan/opencode-configuration-plan.md) with OpenCode V2 behavior, the role inventory, and resolved implementation decisions.
 - a native `pstack` plugin that registers the bundled skills and agents directly, shared role defaults/resolver, and configuration/package-loading tests.
 - [`codebase-design`](./skills/codebase-design/SKILL.md) from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design): deep-module design vocabulary. its wording is kept except for explicit-only activation, OpenCode `subagent` dispatch with the parent model in design-it-twice, and an optional domain glossary. the Codex-only `agents/openai.yaml` metadata is omitted.
+- [`retro`](./skills/retro/SKILL.md) from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro): an explicit-only, proposal-only review of the target project's agent environment. it uses OpenCode session history and existing pstack writing and structural-enforcement guidance. no companion skills, hooks, or model roles are imported. `/reflect` remains the workflow for skill edits.
 
 ## install
 
@@ -203,6 +204,7 @@ the full rules and playbooks live in [`skills/poteto-mode/SKILL.md`](./skills/po
 | [`/automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
 | [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to choose project or personal model preferences and reasoning variants. detects your models and writes role overrides. |
 | [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
+| [`/retro`](./skills/retro/SKILL.md) | a coding session was harder than it should have been and you want evidence-backed proposals for better checks, navigation, tooling, reviewer guidance, or information access. changes wait for your selection. |
 | [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 | [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 | [`/no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
@@ -321,3 +323,5 @@ models are configurable too. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) m
 [MIT](./LICENSE). original work copyright Lauren Tan. upstream: [cursor/plugins — pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
 [`codebase-design`](./skills/codebase-design/) is [MIT](./skills/codebase-design/LICENSE), copyright Matt Pocock. upstream: [mattpocock/skills — codebase-design](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design).
+
+[`retro`](./skills/retro/) is [MIT](./skills/retro/LICENSE), copyright Matt Pocock. adapted from [mattpocock/skills — retro](https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/retro/SKILL.md).
