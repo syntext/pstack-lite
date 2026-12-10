@@ -8,7 +8,7 @@
 /arena take my prompt to the arena verbatim. i want to compare their proposals with yours.
 ```
 
-[`/arena`](../../skills/arena/SKILL.md) is the general comparison tool. N subagents attempt the same brief in parallel, each writing to its own worktree or directory. A read-only judge, on a different model ID when your configuration allows one, scores every candidate against a rubric. The coordinator reads each candidate end to end, picks a base, grafts in the best ideas from the losers, and verifies the result.
+[`/arena`](../../skills/arena/SKILL.md) is the general comparison tool. N subagents attempt the same brief in parallel, each writing to its own worktree or directory. A read-only judge scores every candidate against a rubric. It runs on a different model ID when your configuration allows one, and is skipped when none is available. The coordinator reads each candidate end to end, picks a base, grafts in the best ideas from the losers, and verifies the result.
 
 ```mermaid
 flowchart LR
@@ -46,9 +46,9 @@ Reach for it when parallelism buys coverage or lets independent checks race. `/a
 /interrogate the whole branch, but skeptically. no nitpicks unless it's an actual bug or regression.
 ```
 
-[`/interrogate`](../../skills/interrogate/SKILL.md) sends the same diff, intent, and rubric to several reviewers on different models. Model diversity is the point. Different models have different blind spots, so a finding two models raise independently is high-confidence signal. The lead sorts everything into `Act on`, `Consider`, `Noted`, and `Dismissed`, with a reason for each dismissal, and applies nothing automatically.
+[`/interrogate`](../../skills/interrogate/SKILL.md) sends the same change and intent to several adversaries on different models, each in its own worktree. Model diversity is the point. Different models have different blind spots. An adversary's finding survives only when a run proves it, such as a failing test or a repro command. The lead reruns each command, keeps the findings whose output shows the failure, and applies nothing automatically.
 
-Read the dismissals too. The lead is a pragmatic senior engineer, not an oracle, and you can override it.
+Read the dropped findings too. The output lists what was dropped for each adversary and why. You can rerun any command it dropped.
 
 ## How much comparison does a task deserve?
 

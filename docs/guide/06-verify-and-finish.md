@@ -22,6 +22,8 @@ Match the check to the change:
 - A perf change compares before and after profiles.
 - A storage change reads back the written value.
 
+A performance number needs its own checks before you report it. [`/benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md) vets a measurement for its limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened. The [explain-the-number principle](../../skills/principle-explain-the-number/SKILL.md) asks what limits the number before you trust it.
+
 For a small diff you don't fully trust, [`/blast-radius`](../../skills/blast-radius/SKILL.md) finds what it could break elsewhere. It picks the one fact the change is safe because of and proves it by running code instead of writing an essay about it.
 
 ## Create a project verification skill
@@ -37,6 +39,8 @@ The UI bullet above hides a real requirement. The agent needs a scripted way to 
 It writes `.opencode/skills/verify-<app>/`, agent-facing instructions with exact Launch, Doctor, Drive, Evidence, and Cleanup sections, plus a feature map under `features/` that indexes what the app does and what result proves each feature works. The skill ships a [worked feature-map example](../../skills/create-verification-skill/references/feature-map-example/) with a README index and one file per feature using the four required H2s. Before handing it over, the generator proves the skill once end to end: launch, doctor check, drive one feature, capture evidence, clean up. If that proof fails, don't use the output.
 
 From then on, "verify it in the app" is a step any agent can execute, in this repo, with no setup conversation.
+
+Tests reach least in concurrency, retries, state machines, parsers, and unsafe code. For those, [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) generates a project-local skill that formally verifies the code where a bug costs most, using whichever verification tool fits. [`/maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md) brings that model back in line with the code after changes, and says whether each failure is drift in the verification or a bug in the code.
 
 Once the verify skill works, a [`/swarm`](../../skills/swarm/SKILL.md) can split a full pass by feature-map entry and aggregate the results.
 

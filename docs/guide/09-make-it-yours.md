@@ -28,6 +28,8 @@ Right after a task that taught you something, run:
 
 [`/reflect`](../../skills/reflect/SKILL.md) sends the transcript to three parallel reviewers, then a synthesizer sorts the proposals into `Accepted`, `Rejected`, and `Backlog` and waits for your approval before any skill changes. Approve a proposal only if it would change a future decision. One weird session is an anecdote, not a rule.
 
+For a mistake the agent keeps repeating in this repo, use [`/correct`](../../skills/correct/SKILL.md) instead. It tries to make the mistake impossible, preferring architecture, then types, then a lint whose error names the fix, then a test. [`/no-prose`](../../skills/no-prose/SKILL.md) is the opposite cleanup. When agent-facing instructions have grown long, it moves enforceable rules into code, types, lints, and tests, then prunes the remaining prose.
+
 ## Author a focused skill
 
 When you already know the workflow you want to capture:

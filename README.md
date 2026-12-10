@@ -32,6 +32,7 @@ fork it. improve it. make it yours. PRs are welcome!
 - **Cursor-only setup advice**: installation of `cursor-team-kit`, `/loop` recommendations, and migration advice for old Cursor model rules have been removed.
 - **Deep planning and PR autopilot**: removed `architect`, `figure-it-out`, the multi-phase planning playbook and validator, both autopilot playbooks, and the overnight guide. implementation comparison through `arena` remains optional. Orchestrate and Autonomous run have been restored for supplied work and local execution, without their cloud/PR machinery.
 - **PR monitoring and automated landing**: removed Babysit, Shipping, Bugbot triage, and `skills/poteto-mode/scripts/watch-pr/`, including its tests, bootstrap, and dedicated Bun dependency bundle.
+- **Later upstream skills not ported**: `statechart` needs a TLC, Java, and Lean toolchain; `ketchup-video` needs a video renderer; `poteto-help` and the worker agent definition are tied to Cursor installation and Cursor's agent spawning.
 
 the original files remain available in the preserved upstream history and baseline commit `8503161`.
 
@@ -54,6 +55,7 @@ the original files remain available in the preserved upstream history and baseli
 - a native `pstack` plugin that registers the bundled skills and agents directly, shared role defaults/resolver, and configuration/package-loading tests.
 - [`codebase-design`](./skills/codebase-design/SKILL.md) from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design): deep-module design vocabulary. its wording is kept except for explicit-only activation, OpenCode `subagent` dispatch with the parent model in design-it-twice, and an optional domain glossary. the Codex-only `agents/openai.yaml` metadata is omitted.
 - [`retro`](./skills/retro/SKILL.md) from [Matt Pocock's skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/retro): an explicit-only, proposal-only review of the target project's agent environment. it uses OpenCode session history and existing pstack writing and structural-enforcement guidance. no companion skills, hooks, or model roles are imported. `/reflect` remains the workflow for skill edits.
+- ports from later upstream pstack (through #1422): new skills [`/correct`](./skills/correct/SKILL.md), [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md), [`explain-the-number`](./skills/principle-explain-the-number/SKILL.md), [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md), [`/sharpen`](./skills/sharpen/SKILL.md), [`/reframe`](./skills/reframe/SKILL.md), [`/ketchup`](./skills/ketchup/SKILL.md), [`/no-prose`](./skills/no-prose/SKILL.md), [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md), and [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md); a stricter [eval playbook](./skills/poteto-mode/playbooks/eval.md) that preregisters, uses control arms, grades deterministically before any judge, and runs at least two trials; an [interrogate](./skills/interrogate/SKILL.md) rewrite where adversaries must prove each finding with a run; and a [reflect](./skills/reflect/SKILL.md) guard against editing skills inside the installed plugin cache. upstream's later model defaults and its deletion of Orchestrate were not adopted. this port keeps "a different model ID" for judges.
 
 ## install
 
@@ -199,13 +201,16 @@ the full rules and playbooks live in [`skills/poteto-mode/SKILL.md`](./skills/po
 | [`/how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
 | [`/why`](./skills/why/SKILL.md) | you want to know why something was built this way. discovers available MCPs at run time and queries each evidence category in parallel (source control, issue tracker, long-form docs, real-time chat, infra observability, error tracking, analytics warehouse). |
 | [`/recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
+| [`/ketchup`](./skills/ketchup/SKILL.md) | you were away. catches you up on what changed in this chat since your last message, and lists every item waiting on your decision. |
 | [`/blast-radius`](./skills/blast-radius/SKILL.md) | you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted. |
 | [`/arena`](./skills/arena/SKILL.md) | you want N parallel attempts at the same thing, then to grab the best parts of each. |
 | [`/swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
-| [`/interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want several different models to try to break it, including a strict code-quality lens. |
+| [`/interrogate`](./skills/interrogate/SKILL.md) | you have a diff or a design and want several different models to try to break it. only findings a run proves survive. |
+| [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to restate your goals and the problem you're solving, so you can correct its reading before it starts. |
 | [`/automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
 | [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to choose project or personal model preferences and reasoning variants. detects your models and writes role overrides. |
 | [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
+| [`/correct`](./skills/correct/SKILL.md) | the agent keeps repeating the same mistake in this repo. finds it and makes it impossible, preferring architecture, then types, then a lint whose error names the fix, then a test. |
 | [`/retro`](./skills/retro/SKILL.md) | a coding session was harder than it should have been and you want evidence-backed proposals for better checks, navigation, tooling, reviewer guidance, or information access. changes wait for your selection. |
 | [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 | [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
@@ -215,7 +220,13 @@ the full rules and playbooks live in [`skills/poteto-mode/SKILL.md`](./skills/po
 | [`/show-me-your-work`](./skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
 | [`/create-verification-skill`](./skills/create-verification-skill/SKILL.md) | your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform. |
 | [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, with scoped local corrections. |
+| [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | concurrency, retries, state machines, parsers, or unsafe code need more than tests. generates a project-local skill that formally verifies the code where a bug costs most, with whichever tool fits. |
+| [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | the code changed under a formal model. brings the model, harness, and properties back in line, and says whether each failure is drift or a bug. |
+| [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark and want to vet it before you report or act on a speedup or regression. |
 | [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
+| [`/no-prose`](./skills/no-prose/SKILL.md) | agent-facing prose has grown. replaces rules that a type, lint, or test can enforce, then prunes the rest by blinded ablation. |
+| [`/sharpen`](./skills/sharpen/SKILL.md) | a task is too wide. makes it deeper rather than bigger, then rewrites the prompt. |
+| [`/reframe`](./skills/reframe/SKILL.md) | you want the expert words for what you're building. borrows terms from fields that solved the same problem, then rewrites your description with them. |
 | [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
 | [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
 
@@ -292,6 +303,7 @@ short skills, one principle each. `poteto-mode` indexes them inline and reads th
 | [make-operations-idempotent](./skills/principle-make-operations-idempotent/SKILL.md) | architecture | Converge to the same end state regardless of partial prior runs. |
 | [migrate-callers-then-delete-legacy-apis](./skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | architecture | Migrate callers and delete the old API in the same wave instead of preserving compatibility layers. |
 | [separate-before-serializing-shared-state](./skills/principle-separate-before-serializing-shared-state/SKILL.md) | architecture | Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant. |
+| [explain-the-number](./skills/principle-explain-the-number/SKILL.md) | verification | Before you measure, and before you trust, report, or act on a number, find what limits it and rule out that it measured something other than the work you think. |
 | [prove-it-works](./skills/principle-prove-it-works/SKILL.md) | verification | Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'. |
 | [fix-root-causes](./skills/principle-fix-root-causes/SKILL.md) | verification | Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes. |
 | [sequence-verifiable-units](./skills/principle-sequence-verifiable-units/SKILL.md) | verification | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer. |
