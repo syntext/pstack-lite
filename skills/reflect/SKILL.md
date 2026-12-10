@@ -45,7 +45,7 @@ Sanity-check the synthesizer's Accepted list. For any item that would be enforce
 
 ### 5. Apply
 
-Before applying any Accepted edit, present the synthesizer's full Accepted/Rejected/Backlog output to the user and wait for explicit approval. The user picks which subset to apply and may redirect routings. Skill changes affect every future agent in the org. Do not auto-apply.
+Before applying any Accepted edit, present the synthesizer's full Accepted/Rejected/Backlog output to the user and wait for explicit approval. The user picks which subset to apply, may redirect routings, and approves the destination of any plugin skill edit. Skill changes affect every future agent in the org. Do not auto-apply.
 
 Backlog items file to whatever devex / backlog tracker your team uses automatically. Only the Accepted list waits for approval.
 
@@ -56,13 +56,15 @@ For each approved Accepted item, follow the Routing field exactly:
 - `tune description: <skill path>` (the skill exists but didn't trigger when it should have): follow the authoring playbook and check description and activation metadata against the intended trigger.
 - `new skill: <kebab-name>`: follow the authoring playbook. Do not invent the shape ad hoc.
 
+Never edit a skill file inside the OpenCode cache directory (`${XDG_CACHE_HOME:-~/.cache}/opencode/`). That is where an installed plugin's skills live, and a plugin update replaces that copy and drops the edit. Check the skill's base directory before proposing the edit. For such a skill, show the destination before approval. The destination is a copy of the skill folder at `.opencode/skills/<skill>/` in the project or at `~/.config/opencode/skills/<skill>/`. Say that the copy overrides the plugin's version of that skill and stops receiving plugin updates. If the user names a development checkout of the plugin instead, edit it there. After approval, copy the skill folder to the chosen destination and edit the copy. Never open a PR or push for a reflect edit.
+
 If your environment ships a SKILL.md validator, run it on every touched skill before declaring done. Skip this step if it doesn't.
 
 ### 6. Summarize for the user
 
 Short list, no preamble:
 
-- Edits applied: `<skill path>`. What changed, one line each.
+- Edits applied: `<skill path>`, with the destination path actually edited (the copy, for a plugin skill). What changed, one line each.
 - New skills created: `<skill path>`. One line each (rare).
 - Backlog filed to the devex tracker: `<issue title>` (`<tags>`). One line each.
 - Dropped: one line per rejected finding + reason from the synthesizer.
