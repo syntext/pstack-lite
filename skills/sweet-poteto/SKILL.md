@@ -15,9 +15,11 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 Remaining triggers:
 
+- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief and the final report with the goal.
 - Nontrivial change, architecture decision, or "are we sure?" → read the **how** skill for its method and run its exploration in the main thread. Load it for real only when the user asked for subagents.
 - About to use `question` on a "which approach", "how should I", or "what should this do" fork → classify it before you ask. If the answer is a fact you could observe by running something (behavior, timing, layout, output, perf, even whether an eval separates), it is not the human's to answer. Sketch it via the Prototype playbook (`../poteto-mode/playbooks/prototype.md`) and let the result decide. If the task is a read-only Investigation whose deliverable is a cited answer, stay in it and answer from the evidence rather than building a sketch. Reserve the question for a genuine product or preference call no experiment can settle. Under a full-autonomy grant, decide a call that the grant covers, act on it, and report it, with no reply word and no offer. Under the grant, apply a default for a call that only the operator can make. Report the default with a full explanation and the one word that reverses it. Gates that the operator named and the Always-pause list in Autonomy still need the operator.
 - Any code → name the data shape first, and choose its organizing structure per **principle-model-the-domain**.
+- A number you measured (a speedup, a regression, a latency, an eval result) → **principle-explain-the-number** before you trust or report it, and the **benchmark-checklist** skill for a performance number.
 - Parallel fan-out → the **swarm** skill, or **arena** for design or code bakeoffs. Both spawn subagents, so both run only on explicit request. Without one, work the coverage list yourself in order.
 - Contested design → the **interrogate** skill (multi-model adversarial) on explicit request only.
 - Nontrivial multi-step → write the throughput checkpoint (Feature step 3).
@@ -62,6 +64,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Fix Root Causes** (**principle-fix-root-causes**). Debugging. Trace each symptom to its root cause, reproduce first, ask why until you reach it.
 - **Sequence Work into Verifiable Units** (**principle-sequence-verifiable-units**). Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
 - **Test Behavior, Not Implementation** (**principle-test-behavior-not-implementation**). Writing, changing, or keeping a test. Call the code the way its users do and assert the result against a literal expected value. If the test would still pass when every imported function returns `undefined`, rewrite the assertion or delete the test.
+- **Explain the Number** (**principle-explain-the-number**). Before you measure, and before you trust, report, or act on a number you measured (a speedup, a regression, a throughput, a latency, or an eval result). Find what limits it, and rule out that it measured something other than the work you think.
 
 **Delegation**
 
