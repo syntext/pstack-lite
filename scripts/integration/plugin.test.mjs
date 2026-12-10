@@ -222,7 +222,7 @@ test('packed native plugin loads globally and per project without discovery link
       assert.deepEqual((await readdir(join(project, '.opencode'))).sort(), scope === 'global' ? ['pstack-models.json'] : ['opencode.json', 'pstack-models.json']);
       await access(join(packageRoot, 'skills/poteto-mode/scripts/worktree-audit.sh'), constants.X_OK);
       await access(join(packageRoot, 'skills/show-me-your-work/scripts/log.sh'), constants.X_OK);
-      await access(join(packageRoot, 'skills/interrogate/references/reviewer-prompt.md'));
+      await access(join(packageRoot, 'skills/setup-pstack/references/model-configuration.md'));
 
       await runtime.api('post', '/api/location/reload');
       const reloaded = await eventually(() => list('skill'), all => all.some(skill => skill.id === 'setup-pstack'));
