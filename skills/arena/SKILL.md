@@ -28,12 +28,12 @@ The N candidates will receive the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric. State what success looks like for *this* task, then turn it into 3-6 concrete gradeable criteria. The rubric is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` role, defaulting to one each on `openai/gpt-6.1-sol#max`, `openai/gpt-6-astra#max`, and `openai/gpt-6-luna-fast#xhigh`. Spawn more when the task calls for more alternatives. Same model N times when the work is generation-bound rather than judgment-sensitive.
+3. Pick the runners from the `arena runners` role, defaulting to one each on `openai/gpt-6.1-sol#max`, `openai/gpt-6-astra#max`, and `openai/gpt-6-luna-fast#xhigh`. Spawn more when the task calls for more alternatives. Same model N times when the work is generation-bound rather than judgment-sensitive. If a selected runner is unavailable, follow the shared contract, or drop that seat and keep at least two runners, and say so.
 4. Assign output paths. Each candidate writes to its own location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
 
-Spawn all N subagents in one message with `agent: "general"` and `background: true`, each with the task, the path to the shared grounding, its own output path, and instructions to produce both the artifact and a short rationale.
+Spawn all N subagents in one message with `agent: "general"` and `background: true`, each with the task, the path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected.
 
 Each rationale names the alternatives the candidate considered and what it rejected.
 
@@ -43,17 +43,17 @@ If a candidate fails to produce output, proceed with N-1 and note the dropout in
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, choose one model from the `arena cross-judge pool` role, defaulting to `openai/gpt-6.1-sol#max`, `openai/gpt-6-astra#max`, and `openai/gpt-6-luna-fast#xhigh`. Prefer a different model ID from the parent's. Spawn one read-only judge with `agent: "explore"` on that model. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Don't spawn the judge while candidates are still writing.
+After all Phase B candidates complete, choose the judge from the `arena cross-judge pool` role, defaulting to `openai/gpt-6.1-sol#max`, `openai/gpt-6-astra#max`, and `openai/gpt-6-luna-fast#xhigh`. Take the first pool entry whose model ID (without `#variant`) differs from the parent's. An `inherit-parent` or `auto` entry is the parent model and never judges. If you do not know the parent's model, use the first entry and say the model-ID check did not run. If no entry differs, skip the judge and say so. When a judge runs, spawn one read-only judge with `agent: "explore"` on that model. It sees the rubric and the candidates by path label, scores each criterion, and recommends a base with rationale. It runs in parallel with the parent's reading in Phase D, not with the candidates themselves. Don't spawn the judge while candidates are still writing.
 
 ## Phase D: Pick a base
 
 Read every candidate end to end before picking.
 
-Score each candidate against the rubric criterion by criterion, not on holistic feel. Compare against the cross-judge. Agreement on the base confirms the pick. Disagreement means one of you is biased or the rubric was ambiguous. Read both rationales before deciding.
+Score each candidate against the rubric criterion by criterion, not on holistic feel. Compare with the cross-judge only when Phase C ran one. Agreement on the base confirms the pick. Disagreement means one of you is biased or the rubric was ambiguous. When the judge ran, read its rationale too before deciding.
 
 Pick the base on which candidate a future maintainer can extend most easily without breaking invariants. Prefer the cleaner boundary or smaller API when two feel tied, per the Laziness Protocol.
 
-Record the pick and the reason in a short synthesis note alongside the base artifact, including the cross-judge's verdict.
+Record the pick and the reason in a short synthesis note alongside the base artifact, including the cross-judge's verdict or that Phase C skipped the judge.
 
 ## Phase E: Graft
 
@@ -73,4 +73,4 @@ If verification surfaces a problem the arena did not catch, either Phase A was w
 
 ## Outputs
 
-One synthesized artifact. One short synthesis note alongside, naming the base, the grafts (with source candidate), the rejections, the dropouts if any, and the verification result.
+One synthesized artifact. One short synthesis note alongside, naming the base, the cross-judge's verdict or that Phase C skipped the judge, the grafts (with source candidate), the rejections, the dropouts if any, and the verification result.
