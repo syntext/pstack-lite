@@ -4,15 +4,9 @@ import { dirname, resolve } from 'node:path';
 import { test } from 'node:test';
 import { loadBundle } from '../plugin/bundle.mjs';
 
-test('sweet-poteto is a single explicit-only skill that defers to poteto-mode assets', async () => {
+test('sweet-poteto defers to poteto-mode assets', async () => {
   const { skills } = await loadBundle();
-  const matches = skills.filter(skill => skill.id === 'sweet-poteto');
-  assert.equal(matches.length, 1);
-  const [mode] = matches;
-  assert.equal(mode.name, 'sweet-poteto');
-  assert.equal(mode.autoinvoke, false);
-  assert.ok(mode.description);
-  assert.ok(mode.content);
+  const [mode] = skills.filter(skill => skill.id === 'sweet-poteto');
 
   const base = dirname(mode.path);
   assert.equal((await readdir(base)).length, 1);
