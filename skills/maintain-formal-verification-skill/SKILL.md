@@ -18,7 +18,7 @@ Give each check one outcome, and say which:
 - **bug**: the verification describes the current code, and the code breaks the property. This is a finding about the code. It is not drift.
 - **blocked**: the check could not be brought back in line or could not run. Say exactly why.
 
-A check can be both updated and bug: the update makes the verification describe the code again, and then the property fails on it.
+A check can be both updated and bug. The update makes the verification describe the code again, and then the property fails on it.
 
 ## Edit scope
 

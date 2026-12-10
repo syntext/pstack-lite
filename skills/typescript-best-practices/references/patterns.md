@@ -160,6 +160,9 @@ Every `as` is a potential runtime crash. Cast only after the type system has ver
 import { z } from "zod";
 
 // Don't
+const user = data as User;
+
+// Don't
 function isUser(data: unknown): data is User {
   return typeof data === "object" && data !== null && "id" in data;
 }
