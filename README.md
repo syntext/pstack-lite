@@ -121,6 +121,8 @@ two steps:
 1. run [`/setup-pstack`](./skills/setup-pstack/SKILL.md), pick a reasoning budget, and choose which models you want.
 2. use [`/poteto-mode`](./skills/poteto-mode/SKILL.md) whenever you're doing anything that requires rigor.
 
+when you want that rigor with the coding kept in the main thread, use [`/sweet-poteto`](./skills/sweet-poteto/SKILL.md). it shares the playbooks and principles, does the work itself, and runs a subagent only when you ask for one.
+
 the [pstack guide](./docs/guide/README.md) walks through setup, prompting, and verification.
 
 the other skills are situational; the mode skill uses them for you as needed. the mode splits work by model strength across code, prose, judgment, and review panels. [`/setup-pstack`](./skills/setup-pstack/SKILL.md) lets you choose any model available in your OpenCode project, including custom and local models, and any variant that model supports. bundled defaults use `openai/gpt-6-luna-fast#xhigh`, `openai/gpt-6.1-sol#max`, and `openai/gpt-6-astra#max`. OpenCode supplies the available choices; pstack keeps no provider or variant allowlist. see the [model contract](./skills/setup-pstack/references/model-configuration.md).
