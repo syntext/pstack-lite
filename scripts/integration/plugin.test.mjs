@@ -126,9 +126,9 @@ test('packed native plugin loads globally and per project without discovery link
   assert.notEqual(packageRoot, source);
   assert.equal(fileURLToPath(Host.resolve({ directory: installed, name: 'pstack-lite' }).server), join(packageRoot, 'index.js'));
   const expected = await loadBundle();
-  assert.equal(expected.skills.length, 46);
+  assert.equal(expected.skills.length, 57);
   assert.equal(expected.agents.length, 2);
-  assert.equal(expected.skills.filter(skill => skill.autoinvoke === false).length, 45);
+  assert.equal(expected.skills.filter(skill => skill.autoinvoke === false).length, 56);
 
   for (const scope of ['global', 'project']) {
     await t.test(`${scope} plugin registration, overrides, reload, and removal`, async t => {
